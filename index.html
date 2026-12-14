@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#10243d">
+<meta name="description" content="LifeTrack helps you track money, goals, habits, and daily plans.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="LifeTrack">
+<title>LifeTrack — Your personal dashboard</title>
+<style>
+:root{--bg:#f3f6fb;--card:#fff;--ink:#17263b;--muted:#718096;--navy:#10243d;--blue:#3478f6;--line:#e7edf5;--green:#159b72;--red:#d9535d;--shadow:0 8px 26px rgba(20,43,73,.06)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,-apple-system,Segoe UI,sans-serif}
+button,input,select{font:inherit}button{cursor:pointer;border:0}.app{max-width:1120px;margin:auto;padding:22px}
+header{display:flex;justify-content:space-between;align-items:center;margin-bottom:22px}.brand{display:flex;gap:12px;align-items:center}.logo{width:43px;height:43px;border-radius:14px;background:var(--navy);color:#fff;display:grid;place-items:center;font-weight:800;font-size:20px}.brand h1{font-size:21px;margin:0;letter-spacing:-.5px}.brand p{margin:0;color:var(--muted);font-size:12px}.date{color:var(--muted);font-size:13px}
+.welcome{display:flex;justify-content:space-between;align-items:end;margin:12px 0 18px}.welcome h2{margin:0;font-size:26px;letter-spacing:-.7px}.welcome p{margin:4px 0 0;color:var(--muted)}
+.hero{background:linear-gradient(120deg,#10243d,#1d4772);border-radius:22px;padding:24px;color:white;display:flex;justify-content:space-between;align-items:center;box-shadow:var(--shadow);margin-bottom:18px}.hero small{color:#c5d5e8}.balance{font-size:34px;font-weight:750;letter-spacing:-1px;margin:4px 0}.hero .sub{font-size:13px;color:#c5d5e8}.hero .pill{background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.18);padding:9px 12px;border-radius:12px;font-size:12px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;margin-bottom:18px}.stat,.panel{background:var(--card);border:1px solid var(--line);border-radius:17px;padding:17px;box-shadow:var(--shadow)}.stat .label{font-size:12px;color:var(--muted)}.stat strong{display:block;font-size:21px;margin-top:5px}.stat .ico{float:right;background:#eef4ff;color:var(--blue);width:32px;height:32px;border-radius:10px;display:grid;place-items:center}
+.tabs{display:flex;gap:8px;overflow:auto;margin:18px 0 14px;padding-bottom:3px}.tab{background:#e8eef7;color:#53647b;border-radius:11px;padding:10px 14px;white-space:nowrap;font-weight:650;font-size:13px}.tab.active{background:var(--navy);color:white}
+.panel{margin-bottom:14px}.panel-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:13px}.panel h3{margin:0;font-size:16px}.muted{color:var(--muted);font-size:13px}.grid2{display:grid;grid-template-columns:1.1fr .9fr;gap:14px}.row{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:11px 0;border-bottom:1px solid var(--line)}.row:last-child{border:0}.row-title{font-weight:650}.row-sub{font-size:12px;color:var(--muted)}.amount.plus{color:var(--green);font-weight:700}.amount.minus{color:var(--red);font-weight:700}
+.btn{background:var(--blue);color:white;border-radius:10px;padding:10px 13px;font-weight:700;font-size:13px}.btn.secondary{background:#edf3fb;color:#2c4d76}.btn.danger{background:#fff0f0;color:var(--red)}.btn.small{padding:7px 10px;font-size:12px}
+form.inline{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.field{border:1px solid var(--line);border-radius:10px;padding:10px 11px;background:white;color:var(--ink);min-width:0;flex:1}.field:focus{outline:2px solid #b8d0ff;border-color:var(--blue)}
+.progress{height:8px;background:#edf1f6;border-radius:20px;overflow:hidden;margin:9px 0 5px}.bar{height:100%;background:var(--blue);border-radius:20px}.goal-meta{display:flex;justify-content:space-between;font-size:12px;color:var(--muted)}
+.check{width:18px;height:18px;accent-color:var(--blue)}.habit{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}.habit:last-child{border:0}
+.empty{color:var(--muted);text-align:center;padding:22px 8px;font-size:13px}.hidden{display:none!important}.note{background:#fff8e8;border:1px solid #f3e2b9;color:#765b20;padding:12px 14px;border-radius:12px;font-size:12px;margin-top:14px}
+footer{text-align:center;color:var(--muted);font-size:11px;padding:18px 0 8px}
+@media(max-width:760px){.app{padding:15px}.stats{grid-template-columns:repeat(2,1fr)}.grid2{grid-template-columns:1fr}.hero{padding:19px}.balance{font-size:29px}.welcome h2{font-size:23px}}
+@media(max-width:420px){.date{display:none}.stats{gap:9px}.stat{padding:13px}.stat strong{font-size:18px}.hero .pill{display:none}}
+</style>
+</head>
+<body>
+<div class="app">
+<header>
+ <div class="brand"><div class="logo">L</div><div><h1>LifeTrack</h1><p>Your personal dashboard</p></div></div>
+ <div class="date" id="today"></div>
+</header>
+<div class="welcome"><div><h2>Welcome back.</h2><p>A clearer view of your money, goals, and day.</p></div></div>
+<section class="hero">
+ <div><small>TOTAL BALANCE</small><div class="balance" id="balance">₱0.00</div><div class="sub">Income minus expenses recorded here</div></div>
+ <div class="pill">Your progress, in one place</div>
+</section>
+<section class="stats">
+ <div class="stat"><span class="ico">↗</span><div class="label">Income</div><strong id="income">₱0.00</strong></div>
+ <div class="stat"><span class="ico">↘</span><div class="label">Expenses</div><strong id="expenses">₱0.00</strong></div>
+ <div class="stat"><span class="ico">◎</span><div class="label">Active goals</div><strong id="goalCount">0</strong></div>
+ <div class="stat"><span class="ico">✓</span><div class="label">Habits done today</div><strong id="habitCount">0</strong></div>
+</section>
+<nav class="tabs">
+ <button class="tab active" data-tab="overview">Overview</button><button class="tab" data-tab="money">Money</button><button class="tab" data-tab="goals">Goals</button><button class="tab" data-tab="habits">Habits</button><button class="tab" data-tab="planner">Planner</button>
+</nav>
+<section id="overview">
+ <div class="grid2">
+  <div class="panel"><div class="panel-head"><h3>Recent transactions</h3><button class="btn secondary small" onclick="showTab('money')">View all</button></div><div id="recent"></div></div>
+  <div class="panel"><div class="panel-head"><h3>Your goals</h3><button class="btn secondary small" onclick="showTab('goals')">View all</button></div><div id="goalPreview"></div></div>
+ </div>
+ <div class="panel"><div class="panel-head"><h3>Today's plan</h3><button class="btn secondary small" onclick="showTab('planner')">Open planner</button></div><div id="taskPreview"></div></div>
+</section>
+<section id="money" class="hidden">
+ <div class="panel"><div class="panel-head"><h3>Add a transaction</h3><span class="muted">Keep a simple record</span></div>
+ <form class="inline" id="transactionForm">
+  <select class="field" id="type"><option value="expense">Expense</option><option value="income">Income</option></select>
+  <input class="field" id="description" placeholder="Description" required maxlength="60">
+  <input class="field" id="amount" type="number" min=".01" step=".01" placeholder="Amount" required>
+  <button class="btn">Add</button>
+ </form></div>
+ <div class="panel"><div class="panel-head"><h3>All transactions</h3><span class="muted">Newest first</span></div><div id="transactions"></div></div>
+</section>
+<section id="goals" class="hidden">
+ <div class="panel"><div class="panel-head"><h3>Create a goal</h3><span class="muted">Give your plans a target</span></div>
+ <form class="inline" id="goalForm"><input class="field" id="goalName" placeholder="Goal name" required maxlength="50"><input class="field" id="goalTarget" type="number" min="1" step=".01" placeholder="Target amount" required><input class="field" id="goalSaved" type="number" min="0" step=".01" placeholder="Already saved (optional)"><button class="btn">Create goal</button></form></div>
+ <div class="panel"><h3>Your goals</h3><div id="goalsList"></div></div>
+</section>
+<section id="habits" class="hidden">
+ <div class="panel"><div class="panel-head"><h3>Build a routine</h3><span class="muted">Check off what you complete today</span></div>
+ <form class="inline" id="habitForm"><input class="field" id="habitName" placeholder="New habit (e.g. Read 10 minutes)" required maxlength="60"><button class="btn">Add habit</button></form><div id="habitsList"></div></div>
+</section>
+<section id="planner" class="hidden">
+ <div class="panel"><div class="panel-head"><h3>Plan your day</h3><span class="muted">Small steps add up</span></div>
+ <form class="inline" id="taskForm"><input class="field" id="taskName" placeholder="What do you need to do?" required maxlength="80"><input class="field" id="taskDate" type="date" required><button class="btn">Add task</button></form><div id="tasksList"></div></div>
+</section>
+<div class="note">Your entries are saved in this browser on this device. This prototype does not have an online account, cloud backup, or bank connection. Avoid entering passwords or sensitive financial information.</div>
+<footer>LifeTrack prototype · Your data stays in this browser</footer>
+</div>
+<script>
+const KEY='lifetrack_v1';
+let data;
+try{data=JSON.parse(localStorage.getItem(KEY))||{transactions:[],goals:[],habits:[],tasks:[]}}catch(e){data={transactions:[],goals:[],habits:[],tasks:[]}}
+const $=id=>document.getElementById(id);
+const money=n=>'₱'+Number(n||0).toLocaleString('en-PH',{minimumFractionDigits:2,maximumFractionDigits:2});
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const today=()=>new Date().toISOString().slice(0,10);
+$('today').textContent=new Date().toLocaleDateString(undefined,{weekday:'long',month:'short',day:'numeric',year:'numeric'});
+$('taskDate').value=today();
+function save(){localStorage.setItem(KEY,JSON.stringify(data));render()}
+function showTab(name){document.querySelectorAll('section[id]').forEach(s=>s.classList.toggle('hidden',s.id!==name));document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b.dataset.tab===name));}
+document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>showTab(b.dataset.tab)));
+function transactionHTML(t){return `<div class="row"><div><div class="row-title">${esc(t.description)}</div><div class="row-sub">${new Date(t.date).toLocaleDateString()}</div></div><div class="amount ${t.type==='income'?'plus':'minus'}">${t.type==='income'?'+':'−'}${money(t.amount)}</div></div>`}
+function goalHTML(g){let pct=Math.min(100,Math.round(g.saved/g.target*100));return `<div class="row" style="display:block"><div style="display:flex;justify-content:space-between;gap:8px"><span class="row-title">${esc(g.name)}</span><button class="btn danger small" onclick="removeItem('goals','${g.id}')">Delete</button></div><div class="progress"><div class="bar" style="width:${pct}%"></div></div><div class="goal-meta"><span>${money(g.saved)} saved</span><span>${money(g.target)} · ${pct}%</span></div><form class="inline" onsubmit="addSavings(event,'${g.id}')"><input class="field" type="number" min=".01" step=".01" placeholder="Add savings" required><button class="btn secondary small">Update</button></form></div>`}
+function render(){
+ const inc=data.transactions.filter(t=>t.type==='income').reduce((a,t)=>a+t.amount,0),out=data.transactions.filter(t=>t.type==='expense').reduce((a,t)=>a+t.amount,0);
+ $('balance').textContent=money(inc-out);$('income').textContent=money(inc);$('expenses').textContent=money(out);$('goalCount').textContent=data.goals.length;
+ $('habitCount').textContent=data.habits.filter(h=>h.done===today()).length;
+ $('recent').innerHTML=data.transactions.length?data.transactions.slice().reverse().slice(0,5).map(transactionHTML).join(''):'<div class="empty">No transactions yet. Add your first one in Money.</div>';
+ $('transactions').innerHTML=data.transactions.length?data.transactions.slice().reverse().map(t=>transactionHTML(t)+`<div style="text-align:right;margin-top:-5px"><button class="btn danger small" onclick="removeItem('transactions','${t.id}')">Delete</button></div>`).join(''):'<div class="empty">No transactions recorded yet.</div>';
+ $('goalsList').innerHTML=data.goals.length?data.goals.map(goalHTML).join(''):'<div class="empty">No goals yet. Create one above.</div>';
+ $('goalPreview').innerHTML=data.goals.length?data.goals.slice(0,3).map(g=>{let p=Math.min(100,Math.round(g.saved/g.target*100));return `<div style="margin:12px 0"><div class="row-title">${esc(g.name)}</div><div class="progress"><div class="bar" style="width:${p}%"></div></div><div class="goal-meta"><span>${money(g.saved)}</span><span>${p}%</span></div></div>`}).join(''):'<div class="empty">Your goals will appear here.</div>';
+ $('habitsList').innerHTML=data.habits.length?data.habits.map(h=>`<div class="habit"><input class="check" type="checkbox" ${h.done===today()?'checked':''} onchange="toggleHabit('${h.id}',this.checked)"><div style="flex:1">${esc(h.name)}<div class="row-sub">${h.done===today()?'Completed today':'Not completed today'}</div></div><button class="btn danger small" onclick="removeItem('habits','${h.id}')">Delete</button></div>`).join(''):'<div class="empty">Add a habit you'd like to build.</div>';
+ const tasks=data.tasks.slice().sort((a,b)=>a.date.localeCompare(b.date));
+ const taskHTML=t=>`<div class="habit"><input class="check" type="checkbox" ${t.done?'checked':''} onchange="toggleTask('${t.id}',this.checked)"><div style="flex:1;${t.done?'text-decoration:line-through;opacity:.55':''}">${esc(t.name)}<div class="row-sub">${t.date===today()?'Today':new Date(t.date+'T12:00:00').toLocaleDateString()}</div></div><button class="btn danger small" onclick="removeItem('tasks','${t.id}')">Delete</button></div>`;
+ $('tasksList').innerHTML=tasks.length?tasks.map(taskHTML).join(''):'<div class="empty">Your planner is empty. Add a task above.</div>';
+ const todayTasks=tasks.filter(t=>t.date===today());$('taskPreview').innerHTML=todayTasks.length?todayTasks.slice(0,5).map(taskHTML).join(''):'<div class="empty">Nothing planned for today. Add a task in Planner.</div>';
+}
+function id(){return Date.now().toString(36)+Math.random().toString(36).slice(2,7)}
+$('transactionForm').addEventListener('submit',e=>{e.preventDefault();data.transactions.push({id:id(),type:$('type').value,description:$('description').value.trim(),amount:Number($('amount').value),date:new Date().toISOString()});e.target.reset();save()});
+$('goalForm').addEventListener('submit',e=>{e.preventDefault();data.goals.push({id:id(),name:$('goalName').value.trim(),target:Number($('goalTarget').value),saved:Number($('goalSaved').value)||0});e.target.reset();save()});
+$('habitForm').addEventListener('submit',e=>{e.preventDefault();data.habits.push({id:id(),name:$('habitName').value.trim(),done:''});e.target.reset();save()});
+$('taskForm').addEventListener('submit',e=>{e.preventDefault();data.tasks.push({id:id(),name:$('taskName').value.trim(),date:$('taskDate').value,done:false});$('taskName').value='';save()});
+function removeItem(group,itemId){data[group]=data[group].filter(x=>x.id!==itemId);save()}
+function addSavings(e,itemId){e.preventDefault();const g=data.goals.find(x=>x.id===itemId);const n=Number(e.target.querySelector('input').value);if(g&&n>0){g.saved+=n;save()}}
+function toggleHabit(itemId,checked){const h=data.habits.find(x=>x.id===itemId);if(h){h.done=checked?today():'';save()}}
+function toggleTask(itemId,checked){const t=data.tasks.find(x=>x.id===itemId);if(t){t.done=checked;save()}}
+render();
+if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js').catch(err => console.log('Offline setup unavailable:', err));
+  });
+}
+</script>
+</body>
+</html>
